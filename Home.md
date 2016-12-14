@@ -1,9 +1,11 @@
 #### Introduce it to your app
-Atlantis Extra is built for Android. You simply add a Gradle dependency and you're ready to go:
+Atlantis Extra is an integration layer between your app and Atlantis. It takes care of the runtime Atlantis will live in and it offers some basic UI for controlling Atlantis. You simply add a Gradle dependency and you're ready to go:
 
 ```groovy
 debugCompile 'com.echsylon.atlantis:atlantis-extra:0.0.2'
 ```
+
+Keep in mind that you'll somehow need to change your base URL for the build type you compile Atlantis with (`debug` in above example). Atlantis will only listen on `localhost:8080`.
 
 #### Branding it with your colors
 
