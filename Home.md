@@ -10,7 +10,25 @@ Keep in mind, though, that [Atlantis still only listens to `localhost:8080`](htt
 #### Two more layers of control
 What Atlantis Extra really brings to the party is two more ways of controlling the mock environment. These layers (1) allows the *user* to start and stop the environment at will, and (2) ensures a - seen from your apps perspective - external runtime keeping Atlantis alive for you.
 
-The user interface is exposed as an additional `Activity`, available in the Android App Launcher and the service is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` depending on how you define the dependency to it.
+The user interface is exposed as an additional `Activity`, available in the Android App Launcher. Would you want to link to the `Activity` without introducing a compile time dependency, you could do like so:
+
+```java
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.menu_atlantis:
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("content://atlantis.echsylon.com")));
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+    }
+
+```
+
+
+The `Service` is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` depending on how you define the dependency to it.
 
 You can start the service like so:
 
