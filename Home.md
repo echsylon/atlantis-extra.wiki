@@ -5,7 +5,7 @@ Atlantis Extra is an integration layer between your app and Atlantis. You simply
 debugCompile 'com.echsylon.atlantis:atlantis-extra:0.0.2'
 ```
 
-Keep in mind, though, that [Atlantis still only listens to `localhost:8080`](https://github.com/echsylon/atlantis/wiki#a-note-on-design-choices)
+Keep in mind, though, that [Atlantis still only listens to `localhost:8080`](https://github.com/echsylon/atlantis/wiki)
 
 #### Two more layers of control
 What Atlantis Extra really brings to the party is two more ways of controlling the mock environment. These layers (1) allows the *user* to start and stop the environment at will, and (2) ensures a - seen from your apps perspective - external runtime keeping Atlantis alive for you.
