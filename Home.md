@@ -57,7 +57,6 @@ The user facing `Activity` will enable means of controlling Atlantis, it will ho
     <activity
         android:name="com.echsylon.atlantis.extra.AtlantisSettingsActivity"
         android:label="Mock Settings"
-        android:parentActivityName=".MainActivity"
         android:theme="@style/MyAppTheme"
         tools:replace="android:label,android:theme"/>
 ```
