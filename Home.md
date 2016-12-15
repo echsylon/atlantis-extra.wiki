@@ -13,18 +13,8 @@ What Atlantis Extra really brings to the party is two more ways of controlling t
 The user interface is exposed as an additional `Activity`, available in the Android App Launcher. Would you want to link to the `Activity` without introducing a compile time dependency, you could do like so:
 
 ```java
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.menu_atlantis:
-                startActivity(new Intent(Intent.ACTION_VIEW,
-                        Uri.parse("content://atlantis.echsylon.com")));
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
-        }
-    }
-
+    startActivity(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("content://atlantis.echsylon.com")));
 ```
 
 
