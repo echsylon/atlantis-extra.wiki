@@ -20,7 +20,7 @@ The user interface is exposed as an additional `Activity`, available in the Andr
 
 The `Service` is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` depending on how you define the dependency to it.
 
-You can start the service like so:
+You can start/stop the service like so:
 
 ```java
     ComponentName component = new ComponentName(
@@ -30,7 +30,7 @@ You can start the service like so:
     Intent intent = new Intent("echsylon.atlantis.action.SET");
     intent.setComponent(component);
     intent.putExtra("echsylon.atlantis.extra.FEATURE", "ATLANTIS");
-    intent.putExtra("echsylon.atlantis.extra.ENABLE", true);
+    intent.putExtra("echsylon.atlantis.extra.ENABLE", true); // false to stop
     intent.putExtra("echsylon.atlantis.extra.DATA", "asset://config.json");
 
     if (startService(intent) == null)
@@ -47,7 +47,7 @@ And you can enable/disable recording of missing requests like so:
     Intent intent = new Intent("echsylon.atlantis.action.SET");
     intent.setComponent(component);
     intent.putExtra("echsylon.atlantis.extra.FEATURE", "RECORD");
-    intent.putExtra("echsylon.atlantis.extra.ENABLE", true);
+    intent.putExtra("echsylon.atlantis.extra.ENABLE", true); // false to disable
 
     if (startService(intent) == null)
         Log.d("TAG", "Atlantis isn't available in this build config");
