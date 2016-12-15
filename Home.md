@@ -1,25 +1,65 @@
 #### Introduce it to your app
-Atlantis Extra is an integration layer between your app and Atlantis. It ensures a runtime Atlantis can live in and it offers some basic UI to control Atlantis. You simply add a Gradle dependency to your project and you're basically ready to go:
+Atlantis Extra is an integration layer between your app and Atlantis. You simply add a Gradle dependency to your project and you're basically ready to go:
 
 ```groovy
 debugCompile 'com.echsylon.atlantis:atlantis-extra:0.0.2'
 ```
 
-Keep in mind, though, that you still somehow need to change your base URL for the build type you compile Atlantis with (`debug` in above example). Atlantis will only listen on `http://localhost:8080`.
+Keep in mind, though, that [Atlantis still only listens to `localhost:8080`](https://github.com/echsylon/atlantis/wiki#a-note-on-design-choices)
+
+#### Two more layers of control
+What Atlantis Extra really brings to the party is two more ways of controlling the mock environment. These layers (1) allows the *user* to start and stop the environment at will, and (2) ensures a - seen from your apps perspective - external runtime keeping Atlantis alive for you.
+
+The user interface is exposed as an additional `Activity`, available in the Android App Launcher and the service is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` depending on how you define the dependency to it.
+
+You can start the service like so:
+
+```java
+    ComponentName component = new ComponentName(
+            "{INSERT_YOUR_APP_PACKAGE_HERE}",
+            "com.echsylon.atlantis.extra.AtlantisService");
+
+    Intent intent = new Intent("echsylon.atlantis.action.SET");
+    intent.setComponent(component);
+    intent.putExtra("echsylon.atlantis.extra.FEATURE", "ATLANTIS");
+    intent.putExtra("echsylon.atlantis.extra.ENABLE", true);
+    intent.putExtra("echsylon.atlantis.extra.DATA", "asset://config.json");
+
+    if (startService(intent) == null)
+        Log.d("TAG", "Atlantis isn't available in this build config");
+```
+
+And you can enable/disable recording of missing requests like so:
+
+```java
+    ComponentName component = new ComponentName(
+            "{INSERT_YOUR_APP_PACKAGE_HERE}",
+            "com.echsylon.atlantis.extra.AtlantisService");
+
+    Intent intent = new Intent("echsylon.atlantis.action.SET");
+    intent.setComponent(component);
+    intent.putExtra("echsylon.atlantis.extra.FEATURE", "RECORD");
+    intent.putExtra("echsylon.atlantis.extra.ENABLE", true);
+
+    if (startService(intent) == null)
+        Log.d("TAG", "Atlantis isn't available in this build config");
+```
+
+Having a look at the `AtlantisSettingsFragment` you can also learn how to bind to the service and use the API a bit more direct.
 
 #### Branding it with your colors
 
-By adding the above dependency you will get an extra launcher `Activity` for your `debug` build type app. The `Activity` will enable means of controlling Atlantis, it will however not honor your apps theme by default. To have it look a bit more like your app and maybe even give it a more suitable label you can do the following addition to your `AndroidManifest.xml`:
+The user facing `Activity` will enable means of controlling Atlantis, it will however not honor your apps theme by default. To have it look a bit more like your app and maybe even give it a more suitable label you can do the following addition to your `AndroidManifest.xml`:
 
 ```xml
-        <!-- This is only to contaminate the Atlantis Settings activity with
-             a custom app theme and set a parent activity to it. -->
-        <activity
-            android:name="com.echsylon.atlantis.extra.AtlantisSettingsActivity"
-            android:label="Mock Settings"
-            android:parentActivityName=".MainActivity"
-            android:theme="@style/MyAppTheme"
-            tools:replace="android:label,android:theme"/>
+    <!-- This is only to contaminate the Atlantis Settings activity with
+         a custom app theme and set a parent activity to it. -->
+    <activity
+        android:name="com.echsylon.atlantis.extra.AtlantisSettingsActivity"
+        android:label="Mock Settings"
+        android:parentActivityName=".MainActivity"
+        android:theme="@style/MyAppTheme"
+        tools:replace="android:label,android:theme"/>
 ```
 
-Keep in mind that the `AtlantisSettingsActivity` is extending the platform `PreferenceActivity` class (i.e. *not* the `AppCompatActivity`) and that it has the default platform behavior when it comes to `ActionBar` (i.e. not the `Toolbar` approach). The latter will directly constrain what `theme` you apply to the activity. You should refrain from incarnations of `Theme.AppCompat.Light.NoActionBar` and alike, as they would directly disable the `ActionBar`.
+Keep in mind that the `AtlantisSettingsActivity` is extending the platform `PreferenceActivity` class (i.e. *not* the `AppCompatActivity`) and that it has the default platform behavior when it comes to `ActionBar` (i.e. not the `Toolbar` approach).
