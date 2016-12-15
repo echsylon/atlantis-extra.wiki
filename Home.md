@@ -5,7 +5,7 @@ Atlantis Extra is an integration layer between your app and Atlantis. It ensures
 debugCompile 'com.echsylon.atlantis:atlantis-extra:0.0.2'
 ```
 
-Keep in mind, though, that you'll somehow need to change your base URL for the build type you compile Atlantis with (`debug` in above example). Atlantis will only listen on `http://localhost:8080`.
+Keep in mind, though, that you still somehow need to change your base URL for the build type you compile Atlantis with (`debug` in above example). Atlantis will only listen on `http://localhost:8080`.
 
 #### Branding it with your colors
 
