@@ -30,7 +30,7 @@ You can start/stop the service like so:
     Intent intent = new Intent("echsylon.atlantis.action.SET");
     intent.setComponent(component);
     intent.putExtra("echsylon.atlantis.extra.FEATURE", "ATLANTIS");
-    intent.putExtra("echsylon.atlantis.extra.ENABLE", true); // false to stop
+    intent.putExtra("echsylon.atlantis.extra.ENABLE", true); // false = stop
     intent.putExtra("echsylon.atlantis.extra.DATA", "asset://config.json");
 
     if (startService(intent) == null)
@@ -47,7 +47,7 @@ And you can enable/disable recording of missing requests like so:
     Intent intent = new Intent("echsylon.atlantis.action.SET");
     intent.setComponent(component);
     intent.putExtra("echsylon.atlantis.extra.FEATURE", "RECORD");
-    intent.putExtra("echsylon.atlantis.extra.ENABLE", true); // false to disable
+    intent.putExtra("echsylon.atlantis.extra.ENABLE", true); // false = disable
 
     if (startService(intent) == null)
         Log.d("TAG", "Atlantis isn't available in this build config");
