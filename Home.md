@@ -1,9 +1,11 @@
 #### Introduce it to your app
-Atlantis Extra is an integration layer between your app and Atlantis. You simply add a Gradle dependency to your project and you're basically ready to go:
+Atlantis Extra is an integration layer between your app and Atlantis. You simply replace your Atlantis Gradle dependency in your project with below dependency instead and you're ready to go:
 
 ```groovy
-debugCompile 'com.echsylon.atlantis:atlantis-extra:0.1.4'
+mockCompile 'com.echsylon.atlantis:atlantis-extra:0.1.4'
 ```
+
+Note that the above example would add the dependency for a `mock` build type (which you, of course, need to define yourself in your gradle build script).
 
 Keep in mind, though, that [Atlantis still only listens to `localhost:8080`](https://github.com/echsylon/atlantis/wiki)
 
