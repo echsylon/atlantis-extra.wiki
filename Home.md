@@ -18,9 +18,9 @@ The user interface is exposed as an additional `Activity`, available in the Andr
 ```
 
 
-The `Service` is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` (handled by the Android build system).
+Both the `Service` and the `Activity` is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` (handled by the Android build system).
 
-You can start/stop the service like so:
+Would you need to manipulate the Atlantis Service programmatically from your app code, you can do it like below. Starting and stopping the service is done by:
 
 ```java
     ComponentName component = new ComponentName(
