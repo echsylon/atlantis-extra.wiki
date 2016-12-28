@@ -12,7 +12,7 @@ What Atlantis Extra really brings to the party is two more ways of controlling t
 
 Both the `Activity` and the `Service` is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` by the Android build system.
 
-The user interface is exposed as an additional `Activity`, available in the Android App Launcher. While the service is running (not the same as Atlantis being started) there is also a status bar notification, which, when clicked on, will launch the Atlantis settings Activity in a new task. Would you still want to link to the `Activity` from within your app, without introducing a compile time dependency, you could do it like so:
+The user interface is exposed as an additional `Activity`, available in the Android App Launcher. While the service is running (not the same as Atlantis being started) there is also a status bar notification, which, when clicked on, will launch the Atlantis settings activity in a new task. Would you still want to link to the `Activity` from within your app, without introducing a compile time dependency, you could do it like so:
 
 ```java
     startActivity(new Intent(Intent.ACTION_VIEW,
