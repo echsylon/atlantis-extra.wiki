@@ -18,7 +18,7 @@ The user interface is exposed as an additional `Activity`, available in the Andr
 ```
 
 
-The `Service` is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` depending on how you define the dependency to it.
+The `Service` is already defined in the `atlantis-extra` library and will be merged into your apps `AndroidManifest` (handled by the Android build system).
 
 You can start/stop the service like so:
 
